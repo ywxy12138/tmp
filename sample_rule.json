@@ -1,0 +1,69 @@
+{
+  "game": {
+    "name": "single-card-duel",
+    "player_count": 2,
+    "deck": [
+      {"rule_id": "single", "properties": {"point": 1}},
+      {"rule_id": "single", "properties": {"point": 2}},
+      {"rule_id": "single", "properties": {"point": 3}},
+      {"rule_id": "single", "properties": {"point": 4}},
+      {"rule_id": "single", "properties": {"point": 5}},
+      {"rule_id": "single", "properties": {"point": 6}},
+      {"rule_id": "single", "properties": {"point": 7}},
+      {"rule_id": "single", "properties": {"point": 8}}
+    ]
+  },
+  "classes": {
+    "player": {
+      "default_properties": {
+        "online": {"type": "int", "default": 1}
+      },
+      "user_properties": {
+        "score": {"type": "int", "default": 0}
+      },
+      "methods": {}
+    },
+    "card": {
+      "default_properties": {
+        "point": {"type": "int", "default": 0}
+      },
+      "user_properties": {},
+      "methods": {}
+    },
+    "table": {
+      "default_properties": {
+        "round": {"type": "int", "default": 0}
+      },
+      "user_properties": {},
+      "methods": {}
+    }
+  },
+  "cardsets": {
+    "single": {
+      "name": "single",
+      "properties": {
+        "point": {"type": "int", "default": 0}
+      },
+      "build_flow": {},
+      "compare_flow": {
+        "1": {
+          "type": 30,
+          "content": {
+            "result": 1
+          }
+        }
+      },
+      "successors": []
+    }
+  },
+  "match_flow": {
+    "1": {"type": 17, "content": {"next": "2"}},
+    "2": {"type": 19, "content": {"next": "3"}},
+    "3": {"type": 20, "content": {"count": 4, "next": "4"}},
+    "4": {"type": 18, "content": null}
+  },
+  "end_flow": {
+    "1": {"type": 23, "content": {"next": "2"}},
+    "2": {"type": 24, "content": {"result": 1}}
+  }
+}
